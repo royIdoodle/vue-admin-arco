@@ -44,6 +44,14 @@ export default {
   'menu.faq': '常见问题',
   'navbar.docs': '文档中心',
   'navbar.action.locale': '切换为中文',
+  // 弹窗相关
+  'messageBox.title': '提示',
+  'messageBox.confirm': '确定',
+  'messageBox.cancel': '取消',
+  'messageBox.success': '操作成功',
+  'messageBox.error': '操作失败',
+  'messageBox.warning': '警告',
+  'messageBox.info': '提示信息',
   ...localeSettings,
   ...localeMessageBox,
   ...localeLogin,
@@ -51,6 +59,8 @@ export default {
   /** simple */
   ...localeMonitor,
   ...localeSearchTable,
+  'searchTable.modal.title': '详情',
+  'searchTable.modal.close': '关闭',
   ...localeCardList,
   ...localeStepForm,
   ...localeGroupForm,

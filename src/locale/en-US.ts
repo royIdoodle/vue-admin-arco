@@ -50,7 +50,8 @@ export default {
   ...localeWorkplace,
   /** simple */
   ...localeMonitor,
-  ...localeSearchTable,
+  ...{ ...localeSearchTable, searchTable: { ...localeSearchTable.searchTable, modal: { title: 'Details', close: 'Close' } } },
+
   ...localeCardList,
   ...localeStepForm,
   ...localeGroupForm,
