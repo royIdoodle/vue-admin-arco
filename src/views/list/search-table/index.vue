@@ -170,12 +170,48 @@
           <span v-else class="circle pass"></span>
           {{ $t(`searchTable.form.status.${record.status}`) }}
         </template>
-        <template #operations>
-          <a-button v-permission="['admin']" type="text" size="small">
+        <template #operations="{ record }">
+          <a-button v-permission="['admin']" type="text" size="small" @click="handleViewOperation(record)">
             {{ $t('searchTable.columns.operations.view') }}
           </a-button>
         </template>
       </a-table>
+      
+      <!-- 操作详情弹窗 -->
+      <a-modal
+        v-model:visible="operationModalVisible"
+        :title="$t('searchTable.columns.operations')"
+        :width="600"
+        @ok="handleModalClose"
+        @cancel="handleModalClose"
+      >
+        <a-form :model="selectedRecord" label-align="left" :label-col-props="{ span: 8 }" :wrapper-col-props="{ span: 16 }">
+          <a-form-item field="number" :label="$t('searchTable.form.number')">
+            <a-input v-model="selectedRecord.number" disabled />
+          </a-form-item>
+          <a-form-item field="name" :label="$t('searchTable.form.name')">
+            <a-input v-model="selectedRecord.name" disabled />
+          </a-form-item>
+          <a-form-item field="contentType" :label="$t('searchTable.form.contentType')">
+            <a-input :value="$t(`searchTable.form.contentType.${selectedRecord.contentType}`)" disabled />
+          </a-form-item>
+          <a-form-item field="filterType" :label="$t('searchTable.form.filterType')">
+            <a-input :value="$t(`searchTable.form.filterType.${selectedRecord.filterType}`)" disabled />
+          </a-form-item>
+          <a-form-item field="count" :label="$t('searchTable.columns.count')">
+            <a-input v-model="selectedRecord.count" disabled />
+          </a-form-item>
+          <a-form-item field="createdTime" :label="$t('searchTable.form.createdTime')">
+            <a-input v-model="selectedRecord.createdTime" disabled />
+          </a-form-item>
+          <a-form-item field="status" :label="$t('searchTable.form.status')">
+            <a-input :value="$t(`searchTable.form.status.${selectedRecord.status}`)" disabled />
+          </a-form-item>
+        </a-form>
+        <template #footer>
+          <a-button @click="handleModalClose">关闭</a-button>
+        </template>
+      </a-modal>
     </a-card>
   </div>
 </template>
@@ -190,6 +226,20 @@ import type { SelectOptionData } from '@arco-design/web-vue/es/select/interface'
 import type { TableColumnData } from '@arco-design/web-vue/es/table/interface'
 import cloneDeep from 'lodash/cloneDeep'
 import Sortable from 'sortablejs'
+
+// 弹窗相关状态和方法
+const operationModalVisible = ref(false)
+const selectedRecord = ref<PolicyRecord>({}) as any
+
+const handleViewOperation = (record: PolicyRecord) => {
+  selectedRecord.value = cloneDeep(record)
+  operationModalVisible.value = true
+}
+
+const handleModalClose = () => {
+  operationModalVisible.value = false
+  selectedRecord.value = {}
+}
 
 type SizeProps = 'mini' | 'small' | 'medium' | 'large'
 type Column = TableColumnData & { checked?: true }
