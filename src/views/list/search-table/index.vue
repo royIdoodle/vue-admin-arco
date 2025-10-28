@@ -170,13 +170,43 @@
           <span v-else class="circle pass"></span>
           {{ $t(`searchTable.form.status.${record.status}`) }}
         </template>
-        <template #operations>
-          <a-button v-permission="['admin']" type="text" size="small">
+        <template #operations="{ record }">
+          <a-button v-permission="['admin']" type="text" size="small" @click="openModal(record)">
             {{ $t('searchTable.columns.operations.view') }}
           </a-button>
         </template>
       </a-table>
     </a-card>
+    
+    <!-- 数据展示弹窗 -->
+    <a-modal v-model:visible="modalVisible" :title="$t('searchTable.modal.title')" :width="600" :footer="null">
+      <a-form label-align="left" :label-col-props="{ span: 6 }" :wrapper-col-props="{ span: 18 }">
+        <a-form-item :label="$t('searchTable.columns.number')">
+          {{ currentRecord?.number }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.name')">
+          {{ currentRecord?.name }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.contentType')">
+          {{ currentRecord?.contentType ? $t(`searchTable.form.contentType.${currentRecord.contentType}`) : '' }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.filterType')">
+          {{ currentRecord?.filterType ? $t(`searchTable.form.filterType.${currentRecord.filterType}`) : '' }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.count')">
+          {{ currentRecord?.count }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.createdTime')">
+          {{ currentRecord?.createdTime }}
+        </a-form-item>
+        <a-form-item :label="$t('searchTable.columns.status')">
+          {{ currentRecord?.status ? $t(`searchTable.form.status.${currentRecord.status}`) : '' }}
+        </a-form-item>
+      </a-form>
+      <div class="modal-footer">
+        <a-button type="primary" @click="closeModal">{{ $t('searchTable.modal.close') }}</a-button>
+      </div>
+    </a-modal>
   </div>
 </template>
 
@@ -207,6 +237,8 @@ const generateFormModel = () => {
 const { loading, setLoading } = useLoading(true)
 const { t } = useI18n()
 const renderData = ref<PolicyRecord[]>([])
+const modalVisible = ref(false)
+const currentRecord = ref<PolicyRecord | null>(null)
 const formModel = ref(generateFormModel())
 const cloneColumns = ref<Column[]>([])
 const showColumns = ref<Column[]>([])
@@ -343,6 +375,18 @@ const reset = () => {
   formModel.value = generateFormModel()
 }
 
+// 打开弹窗
+const openModal = (record: PolicyRecord) => {
+  currentRecord.value = record
+  modalVisible.value = true
+}
+
+// 关闭弹窗
+const closeModal = () => {
+  modalVisible.value = false
+  currentRecord.value = null
+}
+
 const handleSelectDensity = (val: string | number | Record<string, any> | undefined, e: Event) => {
   size.value = val as SizeProps
 }
@@ -425,5 +469,11 @@ export default {
     margin-left: 12px;
     cursor: pointer;
   }
+}
+
+.modal-footer {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
 }
 </style>
